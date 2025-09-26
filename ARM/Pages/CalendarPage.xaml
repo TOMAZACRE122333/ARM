@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ARM.Pages.CalendarPage"
+             Title=""
+             BackgroundColor="White"
+             Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <ScrollView>
+            <StackLayout Spacing="0">
+                
+                <!-- Header Section -->
+                <Grid HeightRequest="120" BackgroundColor="#F5F5DC">
+                    <!-- Curved Background -->
+                    <Border BackgroundColor="#87CEEB" 
+                            HeightRequest="80"
+                            VerticalOptions="Start">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="0,0,40,40"/>
+                        </Border.StrokeShape>
+                    </Border>
+                    
+                    <!-- Header Content -->
+                    <StackLayout Orientation="Horizontal" 
+                                 Padding="20,30,20,0"
+                                 VerticalOptions="Start">
+                        <!-- Calendar Icon -->
+                        <Border BackgroundColor="#004080"
+                                WidthRequest="50"
+                                HeightRequest="50"
+                                VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <Ellipse/>
+                            </Border.StrokeShape>
+                            <Label Text="📅" 
+                                   FontSize="24"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+                        
+                        <!-- Page Title -->
+                        <StackLayout Margin="15,0,0,0" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
+                            <Label Text="Calendar" 
+                                   FontSize="12" 
+                                   TextColor="#5D6D7E"/>
+                            <Label Text="SCHEDULE MANAGEMENT" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold"
+                                   TextColor="#2C3E50"/>
+                        </StackLayout>
+                    </StackLayout>
+                </Grid>
+
+                <!-- Calendar Content -->
+                <StackLayout Padding="30,20,30,20">
+                    
+                    <!-- Month Header -->
+                    <StackLayout Orientation="Horizontal" HorizontalOptions="CenterAndExpand" Margin="0,0,0,20">
+                        <Button Text="◀" 
+                                BackgroundColor="#004080" 
+                                TextColor="White" 
+                                WidthRequest="40" 
+                                HeightRequest="40" 
+                                CornerRadius="20"
+                                FontSize="16"/>
+                        <Label Text="February 2025" 
+                               FontSize="20" 
+                               FontAttributes="Bold" 
+                               TextColor="#2C3E50" 
+                               VerticalOptions="Center" 
+                               Margin="20,0,20,0"/>
+                        <Button Text="▶" 
+                                BackgroundColor="#004080" 
+                                TextColor="White" 
+                                WidthRequest="40" 
+                                HeightRequest="40" 
+                                CornerRadius="20"
+                                FontSize="16"/>
+                    </StackLayout>
+                    
+                    <!-- Calendar Grid -->
+                    <Border BackgroundColor="#F8F9FA" 
+                            Padding="20">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15"/>
+                        </Border.StrokeShape>
+                        <StackLayout>
+                            <!-- Day Headers -->
+                            <Grid ColumnDefinitions="*,*,*,*,*,*,*" Margin="0,0,0,15">
+                                <Label Grid.Column="0" Text="Sun" FontSize="12" FontAttributes="Bold" TextColor="#5D6D7E" HorizontalOptions="Center"/>
+                                <Label Grid.Column="1" Text="Mon" FontSize="12" FontAttributes="Bold" TextColor="#5D6D7E" HorizontalOptions="Center"/>
+                                <Label Grid.Column="2" Text="Tue" FontSize="12" FontAttributes="Bold" TextColor="#5D6D7E" HorizontalOptions="Center"/>
+                                <Label Grid.Column="3" Text="Wed" FontSize="12" FontAttributes="Bold" TextColor="#5D6D7E" HorizontalOptions="Center"/>
+                                <Label Grid.Column="4" Text="Thu" FontSize="12" FontAttributes="Bold" TextColor="#5D6D7E" HorizontalOptions="Center"/>
+                                <Label Grid.Column="5" Text="Fri" FontSize="12" FontAttributes="Bold" TextColor="#5D6D7E" HorizontalOptions="Center"/>
+                                <Label Grid.Column="6" Text="Sat" FontSize="12" FontAttributes="Bold" TextColor="#5D6D7E" HorizontalOptions="Center"/>
+                            </Grid>
+                            
+                            <!-- Calendar Days -->
+                            <StackLayout Spacing="10">
+                                <!-- Week 1 -->
+                                <Grid ColumnDefinitions="*,*,*,*,*,*,*">
+                                    <Label Grid.Column="0" Text="" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="2" Text="" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="3" Text="" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="4" Text="" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="5" Text="" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="6" Text="1" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                </Grid>
+                                
+                                <!-- Week 2 -->
+                                <Grid ColumnDefinitions="*,*,*,*,*,*,*">
+                                    <Label Grid.Column="0" Text="2" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="3" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="2" Text="4" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="3" Text="5" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="4" Text="6" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="5" Text="7" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="6" Text="8" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                </Grid>
+                                
+                                <!-- Week 3 -->
+                                <Grid ColumnDefinitions="*,*,*,*,*,*,*">
+                                    <Label Grid.Column="0" Text="9" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="10" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="2" Text="11" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="3" Text="12" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="4" Text="13" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="5" Text="14" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="6" Text="15" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                </Grid>
+                                
+                                <!-- Week 4 -->
+                                <Grid ColumnDefinitions="*,*,*,*,*,*,*">
+                                    <Label Grid.Column="0" Text="16" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="17" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="2" Text="18" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="3" Text="19" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="4" Text="20" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="5" Text="21" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="6" Text="22" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                </Grid>
+                                
+                                <!-- Week 5 -->
+                                <Grid ColumnDefinitions="*,*,*,*,*,*,*">
+                                    <Label Grid.Column="0" Text="23" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="24" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="2" Text="25" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <!-- Today - Highlighted -->
+                                    <Border Grid.Column="3" BackgroundColor="#004080" WidthRequest="30" HeightRequest="30" HorizontalOptions="Center">
+                                        <Border.StrokeShape>
+                                            <Ellipse/>
+                                        </Border.StrokeShape>
+                                        <Label Text="26" FontSize="14" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                    </Border>
+                                    <Label Grid.Column="4" Text="27" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="5" Text="28" FontSize="14" TextColor="#2C3E50" HorizontalOptions="Center"/>
+                                    <Label Grid.Column="6" Text="" HorizontalOptions="Center"/>
+                                </Grid>
+                            </StackLayout>
+                        </StackLayout>
+                    </Border>
+                    
+                    <!-- Today's Events -->
+                    <Label Text="Today's Events" 
+                           FontSize="18" 
+                           FontAttributes="Bold"
+                           TextColor="#2C3E50"
+                           Margin="0,30,0,15"/>
+                    
+                    <StackLayout Spacing="15">
+                        <!-- Event 1 -->
+                        <Border BackgroundColor="#FFF3CD" Padding="15">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10"/>
+                            </Border.StrokeShape>
+                            <StackLayout>
+                                <Label Text="7:00AM - 10:00AM" FontSize="12" FontAttributes="Bold" TextColor="#004080"/>
+                                <Label Text="Information Assurance and Security" FontSize="14" FontAttributes="Bold" TextColor="#2C3E50"/>
+                                <Label Text="COMP LAB 501" FontSize="12" TextColor="#5D6D7E"/>
+                            </StackLayout>
+                        </Border>
+                        
+                        <!-- Event 2 -->
+                        <Border BackgroundColor="#D1ECF1" Padding="15">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10"/>
+                            </Border.StrokeShape>
+                            <StackLayout>
+                                <Label Text="10:00AM - 11:00AM" FontSize="12" FontAttributes="Bold" TextColor="#004080"/>
+                                <Label Text="Consultation Hours" FontSize="14" FontAttributes="Bold" TextColor="#2C3E50"/>
+                            </StackLayout>
+                        </Border>
+                        
+                        <!-- Event 3 -->
+                        <Border BackgroundColor="#FFF3CD" Padding="15">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10"/>
+                            </Border.StrokeShape>
+                            <StackLayout>
+                                <Label Text="11:00AM - 2:00PM" FontSize="12" FontAttributes="Bold" TextColor="#004080"/>
+                                <Label Text="Mobile Systems and Technologies" FontSize="14" FontAttributes="Bold" TextColor="#2C3E50"/>
+                                <Label Text="COMP LAB 502" FontSize="12" TextColor="#5D6D7E"/>
+                            </StackLayout>
+                        </Border>
+                    </StackLayout>
+                    
+                </StackLayout>
+
+                <!-- Bottom Navigation -->
+                <Border BackgroundColor="White" 
+                        Padding="0,15,0,30"
+                        Margin="0,20,0,0">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" 
+                                Opacity="0.1" 
+                                Radius="10" 
+                                Offset="0,-3" />
+                    </Border.Shadow>
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="0">
+                        
+                        <!-- Home Button -->
+                        <Button Grid.Column="0" 
+                                Text="🏡"
+                                FontSize="32"
+                                TextColor="#BDC3C7"
+                                BackgroundColor="Transparent"
+                                BorderWidth="0"
+                                Clicked="OnHomeClicked"/>
+                        
+                        <!-- Calendar Button - Active -->
+                        <Button Grid.Column="1" 
+                                Text="📆"
+                                FontSize="32"
+                                TextColor="#004080"
+                                BackgroundColor="Transparent"
+                                BorderWidth="0"
+                                Clicked="OnCalendarClicked"/>
+                        
+                        <!-- Profile Button -->
+                        <Button Grid.Column="2" 
+                                Text="👥"
+                                FontSize="32"
+                                TextColor="#BDC3C7"
+                                BackgroundColor="Transparent"
+                                BorderWidth="0"
+                                Clicked="OnProfileClicked"/>
+                        
+                    </Grid>
+                </Border>
+
+            </StackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

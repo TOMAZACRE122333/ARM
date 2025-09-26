@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ARM.MainPage"
+             Title=""
+             BackgroundColor="White"
+             Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <ScrollView>
+            <StackLayout Spacing="0">
+                
+                <!-- Header Section with Curved Background -->
+                <Grid HeightRequest="120" BackgroundColor="#F5F5DC">
+                    <!-- Curved Background -->
+                    <Border BackgroundColor="#87CEEB" 
+                            HeightRequest="80"
+                            VerticalOptions="Start">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="0,0,40,40"/>
+                        </Border.StrokeShape>
+                    </Border>
+                    
+                    <!-- Header Content -->
+                    <StackLayout Orientation="Horizontal" 
+                                 Padding="20,30,20,0"
+                                 VerticalOptions="Start">
+                        <!-- User Avatar -->
+                        <Border BackgroundColor="#2C3E50"
+                                WidthRequest="50"
+                                HeightRequest="50"
+                                VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <Ellipse/>
+                            </Border.StrokeShape>
+                            <Label Text="👤" 
+                                   FontSize="24"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+                        
+                        <!-- User Info -->
+                        <StackLayout Margin="15,0,0,0" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
+                            <Label Text="Professor" 
+                                   FontSize="12" 
+                                   TextColor="#5D6D7E"/>
+                            <Label Text="MIKE HULIP" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold"
+                                   TextColor="#2C3E50"/>
+                        </StackLayout>
+                    </StackLayout>
+                </Grid>
+
+                <!-- Quick Actions -->
+                <StackLayout Padding="30,20,30,20">
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="20">
+                        
+                        <!-- Schedule -->
+                        <StackLayout Grid.Column="0" HorizontalOptions="Center">
+                            <Border BackgroundColor="#F4D03F"
+                                    WidthRequest="60"
+                                    HeightRequest="60"
+                                    HorizontalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="15"/>
+                                </Border.StrokeShape>
+                                <Label Text="📅" 
+                                       FontSize="24"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+                            <Label Text="Schedule" 
+                                   FontSize="12" 
+                                   TextColor="#2C3E50"
+                                   HorizontalOptions="Center"
+                                   Margin="0,8,0,0"/>
+                        </StackLayout>
+                        
+                        <!-- Reserve Classroom -->
+                        <StackLayout Grid.Column="1" HorizontalOptions="Center">
+                            <Border BackgroundColor="#F4D03F"
+                                    WidthRequest="60"
+                                    HeightRequest="60"
+                                    HorizontalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="15"/>
+                                </Border.StrokeShape>
+                                <Label Text="🚪" 
+                                       FontSize="24"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+                            <Label Text="Reserve Classroom" 
+                                   FontSize="12" 
+                                   TextColor="#2C3E50"
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center"
+                                   Margin="0,8,0,0"/>
+                        </StackLayout>
+                        
+                        <!-- Notifications -->
+                        <StackLayout Grid.Column="2" HorizontalOptions="Center">
+                            <Border BackgroundColor="#F4D03F"
+                                    WidthRequest="60"
+                                    HeightRequest="60"
+                                    HorizontalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="15"/>
+                                </Border.StrokeShape>
+                                <Label Text="🔔" 
+                                       FontSize="24"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+                            <Label Text="Notifications" 
+                                   FontSize="12" 
+                                   TextColor="#2C3E50"
+                                   HorizontalOptions="Center"
+                                   Margin="0,8,0,0"/>
+                        </StackLayout>
+                        
+                    </Grid>
+                </StackLayout>
+
+                <!-- Dashboard Section -->
+                <StackLayout Padding="30,0,30,20">
+                    <Label Text="Dashboard" 
+                           FontSize="24" 
+                           FontAttributes="Bold"
+                           TextColor="#2C3E50"
+                           Margin="0,0,0,20"/>
+                    
+                    <!-- Classroom Reservation Approved Card -->
+                    <Border BackgroundColor="#D6EAF8" 
+                            Padding="20"
+                            Margin="0,0,0,20">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <StackLayout>
+                            <Label Text="Classroom Reservation Approved!" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold"
+                                   TextColor="#1E5F8B"/>
+                            <Label Text="Classroom reservation successful!"
+                                   FontSize="14"
+                                   TextColor="#5D6D7E"
+                                   Margin="0,5,0,0"/>
+                            <Label Text="You've successfully reserved Room 202 on February 26 at 8:00AM-10:00AM"
+                                   FontSize="12"
+                                   TextColor="#5D6D7E"
+                                   Margin="0,5,0,0"/>
+                        </StackLayout>
+                    </Border>
+                    
+                    <!-- Today's Schedule -->
+                    <Border BackgroundColor="#F8F9FA" 
+                            Padding="20">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <StackLayout>
+                            <Label Text="Today | February 26, 2025" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold"
+                                   TextColor="#1E5F8B"
+                                   Margin="0,0,0,15"/>
+                            
+                            <!-- Schedule Items -->
+                            <StackLayout Spacing="15">
+                                
+                                <!-- Schedule Item 1 -->
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="15">
+                                    <StackLayout Grid.Column="0">
+                                        <Label Text="7:00AM - 10:00AM" 
+                                               FontSize="12" 
+                                               FontAttributes="Bold"
+                                               TextColor="#2C3E50"/>
+                                    </StackLayout>
+                                    <Border Grid.Column="1" 
+                                            BackgroundColor="#FFF3CD" 
+                                            Padding="12">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="8"/>
+                                        </Border.StrokeShape>
+                                        <StackLayout>
+                                            <Label Text="Information Assurance &amp; Security" 
+                                                   FontSize="13" 
+                                                   FontAttributes="Bold"
+                                                   TextColor="#2C3E50"/>
+                                            <Label Text="COMP LAB 501" 
+                                                   FontSize="11" 
+                                                   TextColor="#5D6D7E"/>
+                                            <Label Text="#TR01" 
+                                                   FontSize="10" 
+                                                   TextColor="#7F8C8D"/>
+                                        </StackLayout>
+                                    </Border>
+                                </Grid>
+                                
+                                <!-- Schedule Item 2 -->
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="15">
+                                    <StackLayout Grid.Column="0">
+                                        <Label Text="10:00AM - 11:00AM" 
+                                               FontSize="12" 
+                                               FontAttributes="Bold"
+                                               TextColor="#2C3E50"/>
+                                    </StackLayout>
+                                    <Border Grid.Column="1" 
+                                            BackgroundColor="#D1ECF1" 
+                                            Padding="12">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="8"/>
+                                        </Border.StrokeShape>
+                                        <StackLayout>
+                                            <Label Text="CONSULTATION HOURS" 
+                                                   FontSize="13" 
+                                                   FontAttributes="Bold"
+                                                   TextColor="#2C3E50"/>
+                                        </StackLayout>
+                                    </Border>
+                                </Grid>
+                                
+                                <!-- Schedule Item 3 -->
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="15">
+                                    <StackLayout Grid.Column="0">
+                                        <Label Text="11:00AM - 2:00PM" 
+                                               FontSize="12" 
+                                               FontAttributes="Bold"
+                                               TextColor="#2C3E50"/>
+                                    </StackLayout>
+                                    <Border Grid.Column="1" 
+                                            BackgroundColor="#FFF3CD" 
+                                            Padding="12">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="8"/>
+                                        </Border.StrokeShape>
+                                        <StackLayout>
+                                            <Label Text="Mobile Systems &amp; Technologies" 
+                                                   FontSize="13" 
+                                                   FontAttributes="Bold"
+                                                   TextColor="#2C3E50"/>
+                                            <Label Text="COMP LAB 502" 
+                                                   FontSize="11" 
+                                                   TextColor="#5D6D7E"/>
+                                            <Label Text="#TR02" 
+                                                   FontSize="10" 
+                                                   TextColor="#7F8C8D"/>
+                                        </StackLayout>
+                                    </Border>
+                                </Grid>
+                                
+                            </StackLayout>
+                        </StackLayout>
+                    </Border>
+                    
+                </StackLayout>
+
+                <!-- Bottom Navigation -->
+                <Border BackgroundColor="White" 
+                        Padding="0,15,0,30"
+                        Margin="0,20,0,0">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" 
+                                Opacity="0.1" 
+                                Radius="10" 
+                                Offset="0,-3" />
+                    </Border.Shadow>
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="0">
+                        
+                        <!-- Home Button -->
+                        <Button Grid.Column="0" 
+                                Text="🏡"
+                                FontSize="32"
+                                TextColor="#004080"
+                                BackgroundColor="Transparent"
+                                BorderWidth="0"
+                                Clicked="OnHomeClicked"/>
+                        
+                        <!-- Calendar Button -->
+                        <Button Grid.Column="1" 
+                                Text="📆"
+                                FontSize="32"
+                                TextColor="#BDC3C7"
+                                BackgroundColor="Transparent"
+                                BorderWidth="0"
+                                Clicked="OnCalendarClicked"/>
+                        
+                        <!-- Profile Button -->
+                        <Button Grid.Column="2" 
+                                Text="👥"
+                                FontSize="32"
+                                TextColor="#BDC3C7"
+                                BackgroundColor="Transparent"
+                                BorderWidth="0"
+                                Clicked="OnProfileClicked"/>
+                        
+                    </Grid>
+                </Border>
+
+            </StackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

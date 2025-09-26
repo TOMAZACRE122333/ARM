@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ARM.Pages.ProfilePage"
+             Title=""
+             BackgroundColor="White"
+             Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <ScrollView>
+            <StackLayout Spacing="0">
+                
+                <!-- Header Section -->
+                <Grid HeightRequest="120" BackgroundColor="#F5F5DC">
+                    <!-- Curved Background -->
+                    <Border BackgroundColor="#87CEEB" 
+                            HeightRequest="80"
+                            VerticalOptions="Start">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="0,0,40,40"/>
+                        </Border.StrokeShape>
+                    </Border>
+                    
+                    <!-- Header Content -->
+                    <StackLayout Orientation="Horizontal" 
+                                 Padding="20,30,20,0"
+                                 VerticalOptions="Start">
+                        <!-- Profile Icon -->
+                        <Border BackgroundColor="#004080"
+                                WidthRequest="50"
+                                HeightRequest="50"
+                                VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <Ellipse/>
+                            </Border.StrokeShape>
+                            <Label Text="👤" 
+                                   FontSize="24"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+                        
+                        <!-- Page Title -->
+                        <StackLayout Margin="15,0,0,0" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
+                            <Label Text="Profile" 
+                                   FontSize="12" 
+                                   TextColor="#5D6D7E"/>
+                            <Label Text="USER SETTINGS" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold"
+                                   TextColor="#2C3E50"/>
+                        </StackLayout>
+                    </StackLayout>
+                </Grid>
+
+                <!-- Profile Content -->
+                <StackLayout Padding="30,30,30,20">
+                    
+                    <!-- User Profile Card -->
+                    <Border BackgroundColor="#F8F9FA" 
+                            Padding="25"
+                            Margin="0,0,0,30">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15"/>
+                        </Border.StrokeShape>
+                        <StackLayout Spacing="15">
+                            <!-- Large Profile Avatar -->
+                            <Border BackgroundColor="#004080"
+                                    WidthRequest="80"
+                                    HeightRequest="80"
+                                    HorizontalOptions="Center">
+                                <Border.StrokeShape>
+                                    <Ellipse/>
+                                </Border.StrokeShape>
+                                <Label Text="👤" 
+                                       FontSize="40"
+                                       TextColor="White"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+                            
+                            <!-- User Info -->
+                            <StackLayout Spacing="5" HorizontalOptions="Center">
+                                <Label Text="MIKE HULIP" 
+                                       FontSize="20" 
+                                       FontAttributes="Bold"
+                                       TextColor="#2C3E50"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="Professor" 
+                                       FontSize="14" 
+                                       TextColor="#5D6D7E"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="Computer Science Department" 
+                                       FontSize="12" 
+                                       TextColor="#7F8C8D"
+                                       HorizontalOptions="Center"/>
+                            </StackLayout>
+                        </StackLayout>
+                    </Border>
+                    
+                    <!-- Menu Options -->
+                    <StackLayout Spacing="15">
+                        
+                        <!-- Account Settings -->
+                        <Border BackgroundColor="White" 
+                                Padding="20">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12"/>
+                            </Border.StrokeShape>
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Opacity="0.05" Radius="5" Offset="0,2" />
+                            </Border.Shadow>
+                            <StackLayout Orientation="Horizontal">
+                                <Label Text="⚙️" 
+                                       FontSize="20" 
+                                       VerticalOptions="Center"/>
+                                <Label Text="Account Settings" 
+                                       FontSize="16" 
+                                       TextColor="#2C3E50"
+                                       VerticalOptions="Center"
+                                       Margin="15,0,0,0"/>
+                                <Label Text=">" 
+                                       FontSize="16" 
+                                       TextColor="#BDC3C7"
+                                       HorizontalOptions="EndAndExpand"
+                                       VerticalOptions="Center"/>
+                            </StackLayout>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnAccountSettingsClicked"/>
+                            </Border.GestureRecognizers>
+                        </Border>
+                        
+                        <!-- Notifications -->
+                        <Border BackgroundColor="White" 
+                                Padding="20">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12"/>
+                            </Border.StrokeShape>
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Opacity="0.05" Radius="5" Offset="0,2" />
+                            </Border.Shadow>
+                            <StackLayout Orientation="Horizontal">
+                                <Label Text="🔔" 
+                                       FontSize="20" 
+                                       VerticalOptions="Center"/>
+                                <Label Text="Notifications" 
+                                       FontSize="16" 
+                                       TextColor="#2C3E50"
+                                       VerticalOptions="Center"
+                                       Margin="15,0,0,0"/>
+                                <Label Text=">" 
+                                       FontSize="16" 
+                                       TextColor="#BDC3C7"
+                                       HorizontalOptions="EndAndExpand"
+                                       VerticalOptions="Center"/>
+                            </StackLayout>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnNotificationsClicked"/>
+                            </Border.GestureRecognizers>
+                        </Border>
+                        
+                        <!-- Privacy -->
+                        <Border BackgroundColor="White" 
+                                Padding="20">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12"/>
+                            </Border.StrokeShape>
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Opacity="0.05" Radius="5" Offset="0,2" />
+                            </Border.Shadow>
+                            <StackLayout Orientation="Horizontal">
+                                <Label Text="🔒" 
+                                       FontSize="20" 
+                                       VerticalOptions="Center"/>
+                                <Label Text="Privacy & Security" 
+                                       FontSize="16" 
+                                       TextColor="#2C3E50"
+                                       VerticalOptions="Center"
+                                       Margin="15,0,0,0"/>
+                                <Label Text=">" 
+                                       FontSize="16" 
+                                       TextColor="#BDC3C7"
+                                       HorizontalOptions="EndAndExpand"
+                                       VerticalOptions="Center"/>
+                            </StackLayout>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnPrivacyClicked"/>
+                            </Border.GestureRecognizers>
+                        </Border>
+                        
+                        <!-- Help & Support -->
+                        <Border BackgroundColor="White" 
+                                Padding="20">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12"/>
+                            </Border.StrokeShape>
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Opacity="0.05" Radius="5" Offset="0,2" />
+                            </Border.Shadow>
+                            <StackLayout Orientation="Horizontal">
+                                <Label Text="❓" 
+                                       FontSize="20" 
+                                       VerticalOptions="Center"/>
+                                <Label Text="Help & Support" 
+                                       FontSize="16" 
+                                       TextColor="#2C3E50"
+                                       VerticalOptions="Center"
+                                       Margin="15,0,0,0"/>
+                                <Label Text=">" 
+                                       FontSize="16" 
+                                       TextColor="#BDC3C7"
+                                       HorizontalOptions="EndAndExpand"
+                                       VerticalOptions="Center"/>
+                            </StackLayout>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnHelpClicked"/>
+                            </Border.GestureRecognizers>
+                        </Border>
+                        
+                        <!-- Logout Button -->
+                        <Button x:Name="LogoutButton"
+                                Text="Logout"
+                                BackgroundColor="#E74C3C"
+                                TextColor="White"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                CornerRadius="12"
+                                HeightRequest="50"
+                                Margin="0,20,0,0"
+                                Clicked="OnLogoutClicked"/>
+                                
+                    </StackLayout>
+                    
+                </StackLayout>
+
+                <!-- Bottom Navigation -->
+                <Border BackgroundColor="White" 
+                        Padding="0,15,0,30"
+                        Margin="0,20,0,0">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" 
+                                Opacity="0.1" 
+                                Radius="10" 
+                                Offset="0,-3" />
+                    </Border.Shadow>
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="0">
+                        
+                        <!-- Home Button -->
+                        <Button Grid.Column="0" 
+                                Text="🏡"
+                                FontSize="32"
+                                TextColor="#BDC3C7"
+                                BackgroundColor="Transparent"
+                                BorderWidth="0"
+                                Clicked="OnHomeClicked"/>
+                        
+                        <!-- Calendar Button -->
+                        <Button Grid.Column="1" 
+                                Text="📆"
+                                FontSize="32"
+                                TextColor="#BDC3C7"
+                                BackgroundColor="Transparent"
+                                BorderWidth="0"
+                                Clicked="OnCalendarClicked"/>
+                        
+                        <!-- Profile Button - Active -->
+                        <Button Grid.Column="2" 
+                                Text="👥"
+                                FontSize="32"
+                                TextColor="#004080"
+                                BackgroundColor="Transparent"
+                                BorderWidth="0"
+                                Clicked="OnProfileClicked"/>
+                        
+                    </Grid>
+                </Border>
+
+            </StackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

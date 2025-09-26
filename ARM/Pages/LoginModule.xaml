@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ARM.Pages.LoginModule"
+             Title="ARM.10 - Login"
+             BackgroundColor="#A8C8E1"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <Grid>
+            <StackLayout Padding="40,60,40,40" VerticalOptions="CenterAndExpand">
+                
+                <!-- Decorative Elements (Non-functional as requested) -->
+                <StackLayout Spacing="15" Margin="0,0,0,40">
+                    
+                    <!-- Academic (Blue) -->
+                    <Border BackgroundColor="#1E5F8B" 
+                            StrokeThickness="0"
+                            Stroke="Transparent">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="25"/>
+                        </Border.StrokeShape>
+                        <Label Text="Academic" 
+                               TextColor="White" 
+                               FontSize="16" 
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" 
+                               VerticalOptions="Center"
+                               Padding="0,15"/>
+                    </Border>
+                    
+                    <!-- Resource (Yellow) -->
+                    <Border BackgroundColor="#F4D03F" 
+                            StrokeThickness="0"
+                            Stroke="Transparent">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="25"/>
+                        </Border.StrokeShape>
+                        <Label Text="Resource" 
+                               TextColor="#2C3E50" 
+                               FontSize="16" 
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" 
+                               VerticalOptions="Center"
+                               Padding="0,15"/>
+                    </Border>
+                    
+                    <!-- Management (Gray) -->
+                    <Border BackgroundColor="#5D6D7E" 
+                            StrokeThickness="0"
+                            Stroke="Transparent">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="25"/>
+                        </Border.StrokeShape>
+                        <Label Text="Management" 
+                               TextColor="White" 
+                               FontSize="16" 
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" 
+                               VerticalOptions="Center"
+                               Padding="0,15"/>
+                    </Border>
+                    
+                </StackLayout>
+
+                <!-- Login Form Container -->
+                <Border BackgroundColor="White" 
+                        StrokeThickness="0"
+                        Stroke="Transparent"
+                        Padding="30,40">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20"/>
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="Black" 
+                                Opacity="0.1" 
+                                Radius="10" 
+                                Offset="0,5" />
+                    </Border.Shadow>
+                    
+                    <StackLayout Spacing="30">
+                        
+                        <!-- Username Field -->
+                        <StackLayout>
+                            <Entry x:Name="UsernameEntry"
+                                   Placeholder="Username"
+                                   PlaceholderColor="#BDC3C7"
+                                   TextColor="#2C3E50"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"/>
+                            <BoxView Color="#BDC3C7" 
+                                     HeightRequest="1" 
+                                     HorizontalOptions="FillAndExpand"
+                                     Margin="0,5,0,0"/>
+                        </StackLayout>
+                        
+                        <!-- Password Field -->
+                        <StackLayout>
+                            <Entry x:Name="PasswordEntry"
+                                   Placeholder="Password"
+                                   PlaceholderColor="#BDC3C7"
+                                   TextColor="#2C3E50"
+                                   FontSize="16"
+                                   IsPassword="True"
+                                   BackgroundColor="Transparent"/>
+                            <BoxView Color="#BDC3C7" 
+                                     HeightRequest="1" 
+                                     HorizontalOptions="FillAndExpand"
+                                     Margin="0,5,0,0"/>
+                        </StackLayout>
+                        
+                        <!-- Login Button -->
+                        <Button x:Name="LoginButton"
+                                Text="Log-In"
+                                BackgroundColor="#1E5F8B"
+                                TextColor="White"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                CornerRadius="25"
+                                HeightRequest="50"
+                                Clicked="OnLoginClicked"/>
+                        
+                        <!-- Loading Indicator -->
+                        <ActivityIndicator x:Name="LoadingIndicator"
+                                         IsVisible="False"
+                                         IsRunning="False"
+                                         Color="#1E5F8B"/>
+                        
+                        <!-- Error Message -->
+                        <Label x:Name="ErrorLabel"
+                               TextColor="#E74C3C"
+                               FontSize="14"
+                               IsVisible="False"
+                               HorizontalOptions="Center"/>
+                        
+                    </StackLayout>
+                </Border>
+                
+            </StackLayout>
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
